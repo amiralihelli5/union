@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="fa">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>🩺 دکتر هوشمند - مشاوره پزشکی</title>
+<link href="favicon.ico" rel="icon"/>
+<link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css">
+<link href="css/fir.css" rel="stylesheet"/>
+<link href="css/ui-template.css" rel="stylesheet"/></head>
+<body class="ui-template" dir="rtl"><div aria-hidden="true" class="bg-animation">
+<div class="ring ring1"></div>
+<div class="ring ring2"></div>
+<div class="ring ring3"></div>
+<div class="ring ring4"></div>
+</div>
+<img alt="" src="img/kDr3DE9VH_نماد-مار-و-جام.webp" style="padding-bottom:600px;" width="100px"/>
+<!-- ================================================================ -->
+<!-- ================================================================ -->
+<div class="setup-container" id="setupContainer">
+<div class="icon-big">🩺</div>
+<h1>دکتر هوشمند</h1>
+<p class="subtitle">سیستم تشخیص بیماری بر اساس علائم</p>
+<label for="symptomCount">چند علامت دارید؟</label>
+<div class="input-group">
+<input id="symptomCount" max="10" min="1" type="number"/>
+<button class="btn-start" onclick="startChat()">
+<i class="fas fa-play"></i> شروع
+            </button>
+</div>
+<div class="quick-numbers">
+<button onclick="document.getElementById('symptomCount').value=1; startChat();">۱ علامت</button>
+<button onclick="document.getElementById('symptomCount').value=2; startChat();">۲ علامت</button>
+<button onclick="document.getElementById('symptomCount').value=3; startChat();">۳ علامت</button>
+<button onclick="document.getElementById('symptomCount').value=4; startChat();">۴ علامت</button>
+<button onclick="document.getElementById('symptomCount').value=5; startChat();">۵ علامت</button>
+</div>
+<p class="footer-text">🔹 میتوانید بین ۱ تا ۱۰ علامت انتخاب کنید</p>
+</div>
+<!-- ================================================================ -->
+<!-- ================================================================ -->
+<div class="chat-container" id="chatContainer">
+<div class="chat-header">
+<div class="avatar">
+<i class="fas fa-stethoscope"></i>
+ <img src="favicon/favicon.ico" alt="Logo" class="main-logo">
+</div>
+<div class="info">
+<h2>🩺 دکتر هوشمند</h2>
+<p>
+<span id="progressText">در حال دریافت علائم...</span>
+<span class="symptom-count" id="symptomCounter">۰/۰</span>
+</p>
+</div>
+<div class="status">
+<span class="dot"></span>
+                آنلاین
+            </div>
+</div>
+<div class="chat-messages" id="chatMessages"></div>
+<div class="survey-btn-container" id="surveyBtnContainer">
+<button class="survey-btn" onclick="goToSurvey()">
+<i class="fas fa-star"></i>
+                نظر شما درباره این تشخیص چیست؟
+                <i class="fas fa-arrow-left"></i>
+</button>
+</div>
+<div class="quick-actions" id="quickActions">
+<button onclick="addQuickSymptom('سردرد')">🤕 سردرد</button>
+<button onclick="addQuickSymptom('تب')">🌡️ تب</button>
+<button onclick="addQuickSymptom('سرفه')">🤧 سرفه</button>
+<button onclick="addQuickSymptom('دل‌درد')">🤢 دل‌درد</button>
+<button onclick="addQuickSymptom('خستگی')">😴 خستگی</button>
+<button onclick="addQuickSymptom('سرگیجه')">🌀 سرگیجه</button>
+<button onclick="addQuickSymptom('گلودرد')">😷 گلودرد</button>
+<button class="reset-btn" onclick="resetChat()">🔄 شروع مجدد</button>
+<button class="back-btn" onclick="goBackToSetup()">🔙 تغییر تعداد</button>
+</div>
+<div class="chat-input">
+<input autocomplete="off" id="messageInput" onkeypress="if(event.key==='Enter') sendMessage()" placeholder="علامت خود را وارد کنید..." type="text"/>
+<button id="sendBtn" onclick="sendMessage()">
+<i class="fas fa-paper-plane"></i> ارسال
+            </button>
+</div>
+</div>
+<script src="Js/java.js"></script></body></html>
